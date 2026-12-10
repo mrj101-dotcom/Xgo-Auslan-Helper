@@ -1,0 +1,30 @@
+{
+  "api": {
+    "api_key": "",
+    "auslan_signbank_url": "https://www.auslan.org.au/"
+  },
+  "demo_only": true,
+  "gemini": {
+    "api_key": "",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta",
+    "model": "gemini-3.8-flash",
+    "pro_model": "gemini-3-pro"
+  },
+  "large_text_default": false,
+  "note": "Example settings only. No real personal data. This is a demo / educational helper, not a certified Auslan course and not a professional service.",
+  "price_usd": 49,
+  "product_name": "Garland Auslan Helper",
+  "quiz_choices": 3,
+  "signs": [
+    "Hello",
+    "Thank you",
+    "Help",
+    "Food",
+    "Drink",
+    "Happy",
+    "Sad"
+  ],
+  "version": "1.3.2",
+  "voice_on": true,
+  "voice_rate": 0.85
+}

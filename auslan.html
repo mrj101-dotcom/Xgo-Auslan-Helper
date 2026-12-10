@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<!-- Garland Auslan Helper — v1.3.2 — Learn simple signs. Not a certified Auslan course. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auslan Helper — Learn Simple Signs</title>
+<style>
+  :root {
+    --navy: #14365d; --teal: #0f766e; --teal-dark: #0b5e57; --gold: #f5b301;
+    --gold-soft: #fff3c4; --sky: #e8f4fd; --ink: #1a2433; --muted: #4b5b6b;
+    --card: #ffffff; --green: #2e7d32; --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; font-size:18px; line-height: 1.55;
+    color: var(--ink); background: linear-gradient(180deg, #eef6f6 0%, #fdf6dd 100%);
+    margin: 0; padding: 0; }
+  header { background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+    color: #fff; padding: 28px 20px 24px; text-align: center; }
+  header h1 { font-size:26px; margin: 0 0 6px; letter-spacing: .5px; }
+  header p { margin: 0 auto; max-width: 680px; font-size:18px; opacity: .95; }
+  .badge { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 700;
+    font-size:18px; padding: 6px 14px; border-radius: 999px; margin-bottom: 10px; }
+  main { max-width: 980px; margin: 0 auto; padding: 20px 16px 40px; }
+  h2 { font-size:22px; color: var(--navy); margin: 30px 0 10px;
+    border-bottom: 4px solid var(--gold); padding-bottom: 6px; }
+  .note { background: var(--gold-soft); border: 3px solid var(--gold); border-radius: var(--radius);
+    padding: 16px 18px; font-size:18px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+  button { font-family: inherit; font-size:18px; font-weight: 700; padding: 14px 24px;
+    border-radius: 14px; border: 3px solid var(--navy); background: var(--teal); color: #fff;
+    cursor: pointer; box-shadow: 0 3px 0 var(--navy); }
+  button:active { transform: translateY(2px); box-shadow: none; }
+  button.off { background: #78909c; }
+  button.gold { background: var(--gold); color: var(--navy); }
+  button.ghost { background: #fff; color: var(--navy); }
+  #message { font-size:20px; font-weight: 700; color: var(--navy); background: #fff;
+    border: 3px solid var(--teal); border-radius: var(--radius); padding: 16px 18px;
+    min-height: 76px; margin: 14px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+  .card { background: var(--card); border: 3px solid var(--navy); border-radius: var(--radius);
+    padding: 20px 16px; text-align: center; box-shadow: 0 4px 12px rgba(20,54,93,.12); }
+  .card h3 { font-size:24px; margin: 10px 0 4px; color: var(--navy); }
+  .card p { font-size:18px; color: var(--muted); margin: 6px 0 14px; min-height: 90px; }
+  .card svg { width: 150px; height: 150px; }
+  .card .say { width: 100%; background: var(--green); border-color: #1b5e20; box-shadow: 0 3px 0 #1b5e20; }
+  #quiz { background: var(--sky); border: 3px solid var(--navy); border-radius: var(--radius); padding: 20px; }
+  #quizQuestion { font-size:18px; font-weight: 700; }
+  #quizChoices { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+  #quizAnswer { font-size:18px; font-weight: 700; min-height: 36px; color: var(--navy); }
+  #score { font-size:18px; font-weight: 700; color: var(--teal-dark); }
+  footer { font-size:18px; color: var(--muted); margin-top: 36px; border-top: 2px solid #cfd8dc; padding-top: 14px; }
+
+  /* --- v1.3.2 app shell: separate pages, polished theme --- */
+  body { font-size: 18px; padding-bottom: 84px; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 22px; }
+  h3 { font-size: 20px; }
+  button { font-size: 18px; }
+  .app-header { max-width: 960px; margin: 0 auto; padding: 14px 16px 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .app-header .brand { font-weight: 800; font-size: 18px; letter-spacing: 1px; color: #0f766e; }
+  .app-header .app-name { font-weight: 700; font-size: 18px; }
+  .version-badge { display: inline-block; background: #14365d; color: #fff; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; }
+  .app-page { display: none; }
+  .app-page.active { display: block; }
+  .app-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 960px; background: #14365d; display: flex; gap: 4px; padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); z-index: 50; box-shadow: 0 -4px 16px rgba(0,0,0,.25); border-radius: 16px 16px 0 0; }
+  .app-nav button { flex: 1; background: transparent; border: 2px solid transparent; color: #cfe3e3; font-size: 15px; font-weight: 700; padding: 12px 4px; min-height: 56px; border-radius: 12px; margin: 0; box-shadow: none; }
+  .app-nav button.active { background: #f5b301; color: #14365d; border-color: #f5b301; }
+  .back-btn { background: #fff !important; color: #14365d !important; border: 2px solid #14365d !important; font-size: 18px; padding: 12px 18px; min-height: 56px; margin: 12px 0; }
+  .hint-box { background: #e8f4fd; border: 2px solid #0f766e; border-radius: 14px; padding: 12px 14px; font-size: 17px; margin: 12px 0; }
+  .why-card { background: linear-gradient(135deg, #14365d, #0f766e); color: #fff; border-radius: 18px; padding: 18px; margin: 16px 0; box-shadow: 0 4px 14px rgba(20,54,93,.25); }
+  .why-card h3 { color: #ffcd00; margin-top: 0; }
+  .why-card p, .why-card li { color: #fff; font-size: 17px; }
+  .why-card ul { margin: 8px 0; padding-left: 22px; }
+  #app-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 96px; background: #14365d; color: #fff; font-size: 17px; font-weight: 700; border-radius: 999px; padding: 10px 18px; display: none; z-index: 60; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+  .card, .note, .message, .progress-box, .budget-box, .add-box, #quiz, #breatheBox { border-radius: 18px; box-shadow: 0 4px 14px rgba(20,54,93,.12); }
+</style>
+</head>
+<body>
+<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Auslan Helper</span><span class="version-badge">v1.3.2</span></div>
+<header>
+  <span class="badge">LEARN AUSLAN &middot; v1.3.2</span>
+  <h1>&#9995; Auslan Helper</h1>
+  <p>Learn 7 simple signs. Tap a card to hear the word and read how to make the sign.</p>
+</header>
+<main><div class="app-page active" id="page-home">
+  <p class="note"><strong>Learn 7 simple signs.</strong> Signs can look different in different
+  places and for different people. To learn Auslan well, please learn with a qualified
+  Auslan teacher and the Deaf community.</p>
+  <p id="voice-note" aria-live="polite"></p>
+
+  <div class="toolbar">
+    <button id="voiceBtn" type="button">Voice: ON</button>
+    <button id="bigBtn" type="button">Bigger text</button>
+    <button id="hearAllBtn" type="button" class="gold">Hear all signs</button>
+  </div>
+  <div id="message" aria-live="polite">Tap any sign card below to start.</div>
+
+  <div class="why-card"><h3>Why Garland?</h3><ul><li>Works offline — no internet needed.</li><li>One-off price — no subscription, no account.</li><li>Simple and clear — big buttons, plain words.</li><li>Instant — no waiting, no delays.</li><li>Made to help people.</li></ul><p>Honest note: this app does not beat big platforms on catalogue, scale, live network, or raw capability. It wins on being simple, cheap, offline, and easy to use.</p></div></div>
+<div class="app-page" id="page-signs"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Signs page. Tap a button below — every button works straight away.</p><h2>Common signs</h2>
+  <div id="signs-message" aria-live="polite" style="font-size:20px;font-weight:700;color:var(--navy);background:#fff;border:3px solid var(--teal);border-radius:18px;padding:16px 18px;min-height:76px;margin:14px 0;">Tap any sign card below to start.</div>
+  <div class="grid" id="signs"></div>
+
+  </div>
+<div class="app-page" id="page-quiz"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Quiz page. Tap a button below — every button works straight away.</p><h2>Quick quiz</h2>
+  <div id="quiz">
+    <p id="quizQuestion">Tap "New question" to start.</p>
+    <div id="quizChoices"></div>
+    <p id="quizAnswer" aria-live="polite"></p>
+    <p id="score">Score: 0 correct</p>
+    <button id="quizBtn" type="button">New question</button>
+    <button id="resetScoreBtn" type="button" class="ghost">Reset score</button>
+  </div>
+
+  <footer>
+    No account. No internet needed. No data is saved. This page makes no outside
+    requests. Voice read-aloud uses your browser's own speech, if your device has it.
+    If voice does not work, the words are still on the screen.
+  </footer>
+</div>
+<div class="app-page" id="page-settings"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: use the bar at the bottom to move between pages. Tap &larr; Back to Home on any page to come back here.</p><h2>Settings</h2>
+<div class="card"><h3>Display &amp; voice</h3>
+<p><button type="button" class="text-size-btn" onclick="document.getElementById('bigBtn').click()">Bigger text</button>
+<button type="button" class="voice-toggle-btn" onclick="document.getElementById('voiceBtn').click()">Voice: ON</button></p>
+<p><button type="button" class="ghost" onclick="resetAuslan()">Reset score</button></p></div>
+
+<div class="card"><h3>Offline mode</h3>
+<p>Offline mode is on — this app works without internet. Nothing is sent anywhere.</p></div>
+<div class="card"><h3>Privacy</h3>
+<p>No account, no login. What you enter stays on this device. Nothing is collected, stored online, or shared.</p></div>
+</div>
+<div class="app-page" id="page-help"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><h2>Help</h2><p class="hint-box">Tip: use the bar at the bottom to move between pages. Tap ← Back to Home on any page to come back here.</p><div class="card"><h3>How to use this app</h3><ul><li>Tap any sign card, then tap “Hear it” to hear the word.</li><li>Tap “Hear all signs” to hear all 7 signs.</li><li>Tap “New question” in the quiz to play.</li><li>Use “Bigger text” if the words are hard to read.</li></ul><h3>Need help?</h3><p>Tap the buttons on each page — every button gives you an answer straight away. If something does not work, close the page and open it again.</p><p>This app works offline, saves nothing, and sends nothing anywhere.</p></div></div></main>
+
+<script>
+"use strict";
+var voiceOn = true;
+var bigText = false;
+var score = 0;
+var currentQuiz = null;
+var quizAnswered = false;
+
+var SIGNS = [
+  { word: "Hello", desc: "Wave your open hand side to side, like a friendly wave.",
+    svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#ffe082" stroke="#14365d" stroke-width="3"/><path d="M30 55 L40 30 L48 52 L56 28 L64 52 L72 32 L78 55" fill="none" stroke="#14365d" stroke-width="4" stroke-linecap="round"/><text x="50" y="86" text-anchor="middle" font-size="15" fill="#14365d">wave</text></svg>' },
+  { word: "Thank you", desc: "Touch your chin with your flat hand, then move your hand forward and down, like giving thanks.",
+    svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#c8e6c9" stroke="#14365d" stroke-width="3"/><path d="M35 45 L65 45 L50 75 Z" fill="#2e7d32" stroke="#14365d" stroke-width="3"/><text x="50" y="32" text-anchor="middle" font-size="14" fill="#14365d">chin</text></svg>' },
+  { word: "Help", desc: "Put one flat hand under the other flat hand, then lift both hands up together.",
+    svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#bbdefb" stroke="#14365d" stroke-width="3"/><rect x="28" y="58" width="44" height="10" rx="5" fill="#0f766e" stroke="#14365d" stroke-width="3"/><rect x="28" y="42" width="44" height="10" rx="5" fill="#fff" stroke="#14365d" stroke-width="3"/><path d="M50 34 L50 24 M44 28 L50 20 L56 28" fill="none" stroke="#14365d" stroke-width="3"/></svg>' },
+  { word: "Food", desc: "Touch your mouth with your fingers, like putting food in your mouth.",
+    svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#ffccbc" stroke="#14365d" stroke-width="3"/><circle cx="38" cy="42" r="6" fill="#14365d"/><circle cx="62" cy="42" r="6" fill="#14365d"/><path d="M35 62 Q50 74 65 62" fill="none" stroke="#14365d" stroke-width="4" stroke-linecap="round"/><path d="M50 78 L50 88" stroke="#14365d" stroke-width="4" stroke-linecap="round"/></svg>' },
+  { word: "Drink", desc: "Make a cup shape with your hand, like holding a cup, and move it to your mouth.",
+    svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#b3e5fc" stroke="#14365d" stroke-width="3"/><path d="M32 45 L68 45 L64 78 L36 78 Z" fill="#fff" stroke="#14365d" stroke-width="3"/><path d="M68 52 Q80 52 78 62 Q76 68 66 66" fill="none" stroke="#14365d" stroke-width="3"/></svg>' },
+  { word: "Happy", desc: "Brush your flat hand up your chest, again and again, like a happy feeling rising up.",
+    svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#fff176" stroke="#14365d" stroke-width="3"/><circle cx="38" cy="44" r="5" fill="#14365d"/><circle cx="62" cy="44" r="5" fill="#14365d"/><path d="M34 58 Q50 74 66 58" fill="none" stroke="#14365d" stroke-width="4" stroke-linecap="round"/><path d="M30 30 L36 24 M70 30 L64 24" stroke="#14365d" stroke-width="3" stroke-linecap="round"/></svg>' },
+  { word: "Sad", desc: "Move both hands down in front of your face, like tears falling down.",
+    svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#cfd8dc" stroke="#14365d" stroke-width="3"/><circle cx="38" cy="44" r="5" fill="#14365d"/><circle cx="62" cy="44" r="5" fill="#14365d"/><path d="M38 62 Q50 56 62 62" fill="none" stroke="#14365d" stroke-width="4" stroke-linecap="round"/><path d="M38 70 L38 80 M62 70 L62 80" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/></svg>' }
+];
+
+function showMessage(text) {
+  document.getElementById("message").textContent = text;
+  var signsMsg = document.getElementById("signs-message");
+  if (signsMsg) { signsMsg.textContent = text; }
+}
+function speak(text) {
+  if (!voiceOn) { return; }
+  if (!("speechSynthesis" in window)) {
+    var note = document.getElementById("voice-note");
+    if (note) { note.textContent = "Voice is not on this device. Please read the words on the screen."; }
+    return;
+  }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.rate = 0.85;
+  window.speechSynthesis.speak(u);
+}
+
+function showSign(sign) {
+  var msg = sign.word + ". " + sign.desc;
+  showMessage(msg);
+  speak(msg);
+}
+
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+var grid = document.getElementById("signs");
+SIGNS.forEach(function (sign) {
+  var card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = sign.svg + "<h3>" + sign.word + "</h3><p>" + sign.desc + "</p>";
+  var btn = document.createElement("button");
+  btn.className = "say";
+  btn.type = "button";
+  btn.textContent = "Hear it";
+  btn.addEventListener("click", function () { showSign(sign); });
+  card.appendChild(btn);
+  grid.appendChild(card);
+});
+
+document.getElementById("voiceBtn").addEventListener("click", function () {
+  voiceOn = !voiceOn;
+  var label = voiceOn ? "Voice: ON" : "Voice: OFF";
+  this.textContent = label;
+  var btns = document.querySelectorAll(".voice-toggle-btn");
+  for (var i = 0; i < btns.length; i++) { btns[i].textContent = label; }
+  this.classList.toggle("off", !voiceOn);
+  if (!voiceOn && ("speechSynthesis" in window)) { window.speechSynthesis.cancel(); }
+});
+
+document.getElementById("bigBtn").addEventListener("click", function () {
+  bigText = !bigText;
+  document.body.style.fontSize = bigText ? "22px" : "18px";
+  var label = bigText ? "Normal text" : "Bigger text";
+  this.textContent = label;
+  var btns = document.querySelectorAll(".text-size-btn");
+  for (var i = 0; i < btns.length; i++) { btns[i].textContent = label; }
+});
+function resetAuslan() {
+  score = 0;
+  document.getElementById("score").textContent = "Score: 0 correct";
+  document.getElementById("quizAnswer").textContent = "Score reset. Tap \"New question\" to play again.";
+  showMessage("Score reset. Tap a sign card to start again.");
+  showAppPage("home");
+}
+
+document.getElementById("hearAllBtn").addEventListener("click", function () {
+  var words = SIGNS.map(function (s) { return s.word; }).join(", ");
+  showMessage("The 7 signs are: " + words + ".");
+  speak("The seven signs are: " + words + ".");
+});
+
+document.getElementById("quizBtn").addEventListener("click", function () {
+  var answer = SIGNS[Math.floor(Math.random() * SIGNS.length)];
+  currentQuiz = answer;
+  quizAnswered = false;
+  document.getElementById("quizQuestion").textContent = "Which sign is this? " + answer.desc;
+  document.getElementById("quizAnswer").textContent = "";
+  var choices = document.getElementById("quizChoices");
+  choices.innerHTML = "";
+  var others = shuffle(SIGNS.filter(function (s) { return s.word !== answer.word; })).slice(0, 2);
+  var options = shuffle(others.concat([answer]));
+  options.forEach(function (opt) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = opt.word;
+    b.addEventListener("click", function () {
+      if (quizAnswered) { return; }
+      var ok = (opt.word === currentQuiz.word);
+      if (ok) {
+        quizAnswered = true;
+        score += 1;
+        document.getElementById("score").textContent = "Score: " + score + " correct";
+        document.getElementById("quizAnswer").textContent = "Yes! That is " + opt.word + ". Well done!";
+        speak("Yes! That is " + opt.word + ". Well done!");
+      } else {
+        document.getElementById("quizAnswer").textContent = "Not quite. Try again!";
+        speak("Not quite. Try again.");
+      }
+    });
+    choices.appendChild(b);
+  });
+});
+
+document.getElementById("resetScoreBtn").addEventListener("click", function () {
+  score = 0;
+  document.getElementById("score").textContent = "Score: 0 correct";
+  document.getElementById("quizAnswer").textContent = "Score reset. Tap \"New question\" to play again.";
+});
+</script>
+<nav class="app-nav" aria-label="App pages"><button type="button" data-page="home" class="active" onclick="showAppPage('home')">🏠 Home</button><button type="button" data-page="signs" class="" onclick="showAppPage('signs')">✋ Signs</button><button type="button" data-page="quiz" class="" onclick="showAppPage('quiz')">❓ Quiz</button><button type="button" data-page="settings" class="" onclick="showAppPage('settings')">⚙️ Settings</button><button type="button" data-page="help" class="" onclick="showAppPage('help')">❓ Help</button></nav><div id="app-toast" role="status"></div>
+<script>
+/* v1.3.2 app shell: separate pages */
+(function(){
+  var toastTimer = null;
+  window.showAppPage = function(name){
+    var pages = document.querySelectorAll(".app-page");
+    for (var i=0;i<pages.length;i++){ pages[i].classList.remove("active"); }
+    var el = document.getElementById("page-" + name);
+    if (el) { el.classList.add("active"); }
+    var btns = document.querySelectorAll(".app-nav button");
+    for (var j=0;j<btns.length;j++){
+      btns[j].classList.toggle("active", btns[j].getAttribute("data-page") === name);
+    }
+    var toast = document.getElementById("app-toast");
+    if (toast){
+      var label = name.charAt(0).toUpperCase() + name.slice(1);
+      toast.textContent = "Opened " + label + " page.";
+      toast.style.display = "block";
+      if (toastTimer) { clearTimeout(toastTimer); }
+      toastTimer = setTimeout(function(){ toast.style.display = "none"; }, 1800);
+    }
+    if (window.scrollTo) { window.scrollTo(0,0); }
+  };
+})();
+</script>
+</body>
+</html>
