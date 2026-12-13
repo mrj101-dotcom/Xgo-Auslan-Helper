@@ -1,4 +1,4 @@
-# Garland Auslan Helper — Learn Simple Signs
+# Xgo Auslan Helper — Learn Simple Signs
 
 **Price: US$49, one-off. Demo / educational only.**
 
@@ -72,7 +72,7 @@ That is it. No login. No password. No setup.
 - **Smaller, neater font:** 18px body text, 26px headings, with big tappable buttons kept.
 - **Separate pages, like a real app:** Home, main pages, and Help are separate screens — only one shows at a time. A bottom navigation bar moves between them, and every page has a "Back to Home" button.
 - **More user friendly:** clear labels, helpful hints on every page, confirmation messages when you tap a button, and a Help page in every app.
-- **More professional:** polished header with the Garland brand and a v1.2.0 version badge, card layouts with rounded corners and shadows, colour gradients, and one consistent theme across all Garland apps.
+- **More professional:** polished header with the Xgo brand and a v1.2.0 version badge, card layouts with rounded corners and shadows, colour gradients, and one consistent theme across all Xgo apps.
 - **Fast:** no external requests, no delays, instant replies.
 
 ## Separate pages — how to use them
@@ -145,7 +145,7 @@ Gemini is Google's multimodal AI — Gemini 3.8 Flash by default (text/image/aud
 
 No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro. Updated Dec 2026.
 
-**Honest limits:** Garland does not beat Gemini on raw capability, model size, or scale. What this product offers instead: a simple offline demo, a one-off price with no subscription, and an app made to help people. Gemini is a separate Google service with its own terms, pricing and limits.
+**Honest limits:** Xgo does not beat Gemini on raw capability, model size, or scale. What this product offers instead: a simple offline demo, a one-off price with no subscription, and an app made to help people. Gemini is a separate Google service with its own terms, pricing and limits.
 
 ## Future-proofing (v1.2.0 — Dec 2026)
 
